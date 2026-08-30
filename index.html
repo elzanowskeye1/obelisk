@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obelisk — Websites &amp; Google Review Growth for Local Businesses</title>
+<meta name="description" content="Obelisk builds websites that convert and Google review systems that build trust, so local businesses get found, believed, and chosen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --basalt: #15171b;
+    --basalt-2: #1b1e23;
+    --basalt-line: rgba(239,233,223,0.14);
+    --limestone: #efe9df;
+    --limestone-2: #e5ddcc;
+    --limestone-line: rgba(27,26,23,0.13);
+    --ink: #1c1a16;
+    --bronze: #b6935f;
+    --bronze-bright: #d3af7c;
+    --bronze-dim: #8c6f43;
+    --stone-grey: #9a9384;
+    --stone-grey-dark: #6d6a60;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+    --ease: cubic-bezier(.22,.8,.28,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--limestone);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ position:relative; }
+
+  ::selection{ background: var(--bronze); color: var(--basalt); }
+
+  :focus-visible{
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  .wrap{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    padding: 26px 0;
+    transition: padding .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled{
+    padding: 16px 0;
+    background: rgba(21,23,27,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--basalt-line);
+  }
+  header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+  }
+  .logotype{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    color: var(--limestone);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .logotype .mark{
+    width: 9px; height: 22px;
+    background: linear-gradient(180deg, var(--bronze-bright), var(--bronze-dim));
+    clip-path: polygon(50% 0%, 85% 20%, 85% 100%, 15% 100%, 15% 20%);
+  }
+  nav.primary-nav{
+    display:flex;
+    align-items:center;
+    gap: 40px;
+  }
+  nav.primary-nav a{
+    font-size: 14px;
+    color: var(--limestone);
+    opacity: 0.72;
+    transition: opacity .25s var(--ease);
+  }
+  nav.primary-nav a:hover{ opacity: 1; }
+  .nav-links{ display:flex; gap:36px; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    padding: 12px 22px;
+    border-radius: 2px;
+    transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    white-space: nowrap;
+  }
+  .btn-bronze{
+    background: var(--bronze);
+    color: var(--basalt);
+  }
+  .btn-bronze:hover{ background: var(--bronze-bright); transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--basalt-line);
+    color: var(--limestone);
+  }
+  .btn-ghost:hover{ border-color: var(--bronze); color: var(--bronze-bright); }
+  .btn-ghost-dark{
+    border: 1px solid var(--limestone-line);
+    color: var(--ink);
+  }
+  .btn-ghost-dark:hover{ border-color: var(--bronze-dim); color: var(--bronze-dim); }
+
+  .menu-toggle{
+    display:none;
+    background:none; border:none; color: var(--limestone);
+    width: 30px; height: 22px; position: relative; cursor:pointer;
+  }
+  .menu-toggle span{
+    position:absolute; left:0; right:0; height:1px; background: currentColor;
+    transition: transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  .menu-toggle span:nth-child(1){ top:0; }
+  .menu-toggle span:nth-child(2){ top:50%; margin-top:-0.5px; }
+  .menu-toggle span:nth-child(3){ bottom:0; }
+  .menu-toggle.open span:nth-child(1){ transform: translateY(10.5px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2){ opacity:0; }
+  .menu-toggle.open span:nth-child(3){ transform: translateY(-10.5px) rotate(-45deg); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: var(--basalt);
+    color: var(--limestone);
+    padding: 170px 0 90px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 800px 500px at 85% 10%, rgba(182,147,95,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{ margin-bottom: 22px; display:block; }
+  .hero-copy h1{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(40px, 5.4vw, 74px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    max-width: 12ch;
+  }
+  .hero-copy h1 em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bronze-bright);
+  }
+  .hero-copy p{
+    margin-top: 26px;
+    font-size: 17.5px;
+    line-height: 1.65;
+    color: rgba(239,233,223,0.72);
+    max-width: 46ch;
+  }
+  .hero-actions{
+    display:flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-figure{
+    display:flex;
+    justify-content:center;
+    align-items: flex-end;
+    height: 100%;
+    position: relative;
+  }
+  .hero-figure svg{ width: min(100%, 300px); height:auto; }
+
+  /* ---------- STATS PLAQUE ---------- */
+  .plaque{
+    background: var(--limestone-2);
+    border-top: 1px solid var(--limestone-line);
+    border-bottom: 1px solid var(--limestone-line);
+    padding: 34px 0;
+  }
+  .plaque .wrap{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .plaque-item{
+    text-align:center;
+    padding: 0 20px;
+    border-left: 1px solid var(--limestone-line);
+  }
+  .plaque-item:first-child{ border-left:none; }
+  .plaque-num{
+    font-family: var(--font-mono);
+    font-size: clamp(14.5px, 1.5vw, 16px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--bronze-dim);
+  }
+  .plaque-label{
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--stone-grey-dark);
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{ padding: 120px 0; }
+  .section-head{
+    max-width: 640px;
+    margin-bottom: 64px;
+  }
+  .section-head .eyebrow{ margin-bottom: 18px; }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .section-head p{
+    margin-top: 18px;
+    font-size: 16.5px;
+    color: var(--stone-grey-dark);
+    max-width: 52ch;
+  }
+  .section-dark{
+    background: var(--basalt);
+    color: var(--limestone);
+  }
+  .section-dark .section-head p{ color: rgba(239,233,223,0.65); }
+
+  /* ---------- SERVICES ---------- */
+  .faces{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--basalt-line);
+    border: 1px solid var(--basalt-line);
+  }
+  .face{
+    background: var(--basalt);
+    padding: 48px 44px;
+    position: relative;
+    transition: background .3s var(--ease);
+  }
+  .face:hover{ background: var(--basalt-2); }
+  .face-kicker{
+    display:inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--bronze);
+    border: 1px solid var(--bronze-dim);
+    padding: 5px 11px;
+    border-radius: 2px;
+    margin-bottom: 26px;
+  }
+  .face h3{
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .face > p{
+    color: rgba(239,233,223,0.66);
+    font-size: 15px;
+    max-width: 40ch;
+  }
+  .face-list{
+    margin-top: 26px;
+    display:flex;
+    flex-direction:column;
+    gap: 13px;
+  }
+  .face-list li{
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: rgba(239,233,223,0.72);
+    padding-left: 20px;
+    position:relative;
+  }
+  .face-list li::before{
+    content:"";
+    position:absolute; left:0; top:9px;
+    width: 8px; height:1px;
+    background: var(--bronze);
+  }
+
+  /* ---------- APPROACH : BASE / SHAFT / APEX ---------- */
+  .approach{
+    display:block;
+  }
+  .approach-stage{
+    padding: 44px 0;
+    border-bottom: 1px solid var(--limestone-line);
+    display:grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0 32px;
+    align-items:start;
+  }
+  .approach-stage:last-child{ border-bottom:none; }
+  .stage-marker{
+    grid-column: 1;
+    display:flex; justify-content:center;
+    position: relative;
+  }
+  .stage-node{
+    width: 14px; height:14px;
+    background: var(--limestone);
+    border: 2px solid var(--bronze);
+    border-radius: 50%;
+    margin-top: 6px;
+    position: relative;
+    z-index: 2;
+  }
+  .stage-body{ grid-column: 2; }
+  .stage-label{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-dim);
+  }
+  .stage-body h3{
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    margin: 10px 0 12px;
+  }
+  .stage-body p{
+    color: var(--stone-grey-dark);
+    max-width: 56ch;
+    font-size: 15.5px;
+  }
+  .stage-when{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--stone-grey);
+    margin-left: 12px;
+  }
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{
+    background: var(--basalt);
+    color: var(--limestone);
+    padding: 130px 0 80px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 700px 400px at 50% 0%, rgba(182,147,95,0.16), transparent 65%);
+  }
+  .cta-inner{ position:relative; }
+  .cta h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(34px, 5vw, 58px);
+    letter-spacing: -0.01em;
+  }
+  .cta p{
+    margin: 20px auto 40px;
+    max-width: 46ch;
+    color: rgba(239,233,223,0.68);
+    font-size: 16.5px;
+  }
+  .cta-actions{
+    display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+  }
+
+  footer{
+    background: var(--basalt);
+    border-top: 1px solid var(--basalt-line);
+    padding: 40px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-nav{ display:flex; gap:28px; }
+  .footer-nav a{
+    font-size: 13px;
+    color: rgba(239,233,223,0.55);
+    transition: color .25s var(--ease);
+  }
+  .footer-nav a:hover{ color: var(--bronze-bright); }
+  .footer-copy{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: rgba(239,233,223,0.4);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .wrap{ padding: 0 26px; }
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .hero-figure{ order:-1; margin-bottom: 20px; height:auto; }
+    .hero-figure svg{ width: 190px; }
+    .hero{ padding-top: 130px; }
+    .plaque .wrap{ grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+    .plaque-item:nth-child(3){ border-left:none; }
+    .faces{ grid-template-columns: 1fr; }
+    .nav-links{ display:none; }
+    .menu-toggle{ display:block; }
+    .section{ padding: 84px 0; }
+  }
+
+  @media (max-width: 560px){
+    .approach-stage{ grid-template-columns: 40px 1fr; gap: 0 16px; }
+    .stage-when{ display:block; margin-left:0; margin-top:4px; }
+    .plaque .wrap{ grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <a href="#top" class="logotype"><span class="mark"></span>OBELISK</a>
+    <nav class="primary-nav">
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-ghost">Start a project</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div id="mobileMenu" style="position:fixed; inset:0; background:var(--basalt); z-index:90; display:none; flex-direction:column; align-items:center; justify-content:center; gap:36px;">
+  <a href="#services" style="font-family:var(--font-display); font-size:28px; color:var(--limestone);">Services</a>
+  <a href="#approach" style="font-family:var(--font-display); font-size:28px; color:var(--limestone);">Approach</a>
+  <a href="#contact" style="font-family:var(--font-display); font-size:28px; color:var(--limestone);">Contact</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Websites &amp; Google Reviews</span>
+        <h1>Built to be seen from <em>every</em> angle.</h1>
+        <p>Obelisk gives local businesses the two things that decide whether a customer picks you or the competitor next door — a website that converts, and a Google reputation that earns trust before the phone even rings.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-bronze">Start a project</a>
+          <a href="#approach" class="btn btn-ghost">How it works</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <svg viewBox="0 0 240 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an obelisk built from ascending growth bars">
+          <defs>
+            <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d3af7c"/>
+              <stop offset="100%" stop-color="#8c6f43"/>
+            </linearGradient>
+            <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="obeliskClip">
+              <path d="M78 500 L162 500 L155 120 L128 40 L112 40 L85 120 Z"/>
+            </clipPath>
+          </defs>
+
+          <ellipse cx="120" cy="504" rx="72" ry="10" fill="#000000" opacity="0.28"/>
+
+          <g id="obeliskGrow" style="transform-origin: 120px 500px;">
+            <path d="M78 500 L162 500 L155 120 L128 40 L112 40 L85 120 Z" fill="url(#stoneGrad)"/>
+            <path d="M78 500 L162 500 L155 120 L128 40 L120 40 L120 500 Z" fill="url(#shadeGrad)" clip-path="url(#obeliskClip)"/>
+
+            <!-- inscribed growth bars -->
+            <g stroke="#15171b" stroke-opacity="0.28" stroke-width="2">
+              <line x1="90" y1="460" x2="150" y2="460"/>
+              <line x1="88" y1="425" x2="152" y2="425"/>
+              <line x1="90" y1="390" x2="150" y2="390"/>
+              <line x1="92" y1="355" x2="148" y2="355"/>
+              <line x1="94" y1="320" x2="146" y2="320"/>
+              <line x1="97" y1="285" x2="143" y2="285"/>
+              <line x1="100" y1="250" x2="140" y2="250"/>
+              <line x1="103" y1="215" x2="137" y2="215"/>
+              <line x1="107" y1="180" x2="133" y2="180"/>
+              <line x1="111" y1="145" x2="129" y2="145"/>
+            </g>
+
+            <!-- ascending bar chart cut into the face -->
+            <g fill="#15171b" fill-opacity="0.24">
+              <rect x="96" y="440" width="10" height="40"/>
+              <rect x="110" y="410" width="10" height="70"/>
+              <rect x="124" y="370" width="10" height="110"/>
+              <rect x="138" y="320" width="10" height="160"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="plaque">
+    <div class="wrap">
+      <div class="plaque-item">
+        <div class="plaque-num">Custom Built</div>
+        <div class="plaque-label">No templates, no reused designs</div>
+      </div>
+      <div class="plaque-item">
+        <div class="plaque-num">Done For You</div>
+        <div class="plaque-label">Review requests run on autopilot</div>
+      </div>
+      <div class="plaque-item">
+        <div class="plaque-num">One Partner</div>
+        <div class="plaque-label">Site &amp; reputation, handled together</div>
+      </div>
+      <div class="plaque-item">
+        <div class="plaque-num">Local Focus</div>
+        <div class="plaque-label">Built to help nearby customers find you</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section-dark" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Two things, done properly.</h2>
+        <p>Most local businesses lose customers in exactly two places — a website that doesn't convert, and a reputation nobody sees. Obelisk builds both, so neither one is the weak link.</p>
+      </div>
+
+      <div class="faces">
+        <div class="face reveal">
+          <span class="face-kicker">Website</span>
+          <h3>Website Building</h3>
+          <p>A fast, mobile-ready website built to turn visitors into calls, bookings, and quote requests — not just look good.</p>
+          <ul class="face-list">
+            <li>Custom design built around your business, not a template</li>
+            <li>Mobile-first and fast-loading</li>
+            <li>Clear calls to action on every page</li>
+            <li>Simple for you to update yourself</li>
+          </ul>
+        </div>
+        <div class="face reveal">
+          <span class="face-kicker">Reputation</span>
+          <h3>Google Review Boosting</h3>
+          <p>A steady stream of genuine five-star reviews, collected consistently, so new customers trust you before they call.</p>
+          <ul class="face-list">
+            <li>Automated review requests sent after every job</li>
+            <li>A simple system your team can run without thinking about it</li>
+            <li>Ongoing reputation monitoring</li>
+            <li>Stronger visibility in local Google search results</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH: BASE / SHAFT / APEX -->
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How we work</span>
+        <h2>Base, shaft, apex.</h2>
+        <p>Every obelisk is built the same way — a wide foundation, a load-bearing middle, and a point that catches the light first. So is every engagement.</p>
+      </div>
+
+      <div class="approach">
+        <div class="approach-stage reveal">
+          <div class="stage-marker"><div class="stage-node"></div></div>
+          <div class="stage-body">
+            <span class="stage-label">Base — Audit<span class="stage-when">Week 1</span></span>
+            <h3>We look before we build.</h3>
+            <p>A review of your current site, your Google Business Profile, and your review history — so we know exactly what's holding you back before anything gets built.</p>
+          </div>
+        </div>
+        <div class="approach-stage reveal">
+          <div class="stage-marker"><div class="stage-node"></div></div>
+          <div class="stage-body">
+            <span class="stage-label">Shaft — Build<span class="stage-when">Weeks 2–4</span></span>
+            <h3>Your site and review system launch together.</h3>
+            <p>The new website and the review-collection system go live side by side, so every visitor becomes a lead and every happy customer becomes a five-star review.</p>
+          </div>
+        </div>
+        <div class="approach-stage reveal">
+          <div class="stage-marker"><div class="stage-node"></div></div>
+          <div class="stage-body">
+            <span class="stage-label">Apex — Maintain<span class="stage-when">Ongoing</span></span>
+            <h3>Reviews keep coming in. The site keeps converting.</h3>
+            <p>We check in regularly to make sure both are still pulling their weight, and adjust as your business changes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap cta-inner">
+      <h2 class="reveal">Leave your mark.</h2>
+      <p class="reveal">Tell us about your business and we'll show you exactly what a new site and a review system would look like for you.</p>
+      <div class="cta-actions reveal">
+        <a href="mailto:hello@obelisk.agency" class="btn btn-bronze">hello@obelisk.agency</a>
+        <a href="#top" class="btn btn-ghost">Back to top</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logotype" style="font-size:16px;"><span class="mark" style="width:6px;height:16px;"></span>OBELISK</a>
+    <nav class="footer-nav">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2026 Obelisk</span>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+    mobileMenu.style.display = open ? 'flex' : 'none';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuToggle.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', false);
+    mobileMenu.style.display = 'none';
+  }));
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // hero obelisk grow-in
+  const obelisk = document.getElementById('obeliskGrow');
+  if (obelisk){
+    obelisk.style.transform = 'scaleY(0)';
+    obelisk.style.transition = 'transform 1.3s cubic-bezier(.22,.8,.28,1)';
+    requestAnimationFrame(() => {
+      setTimeout(() => { obelisk.style.transform = 'scaleY(1)'; }, 150);
+    });
+  }
+</script>
+
+</body>
+</html>
